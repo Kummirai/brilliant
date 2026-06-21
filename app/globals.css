@@ -2,14 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #221e1b;
-  --primary: #eb6029;
-  --primary-dark: #dc441a;
-  --text-dark: #221e1b;
-  --text-medium: #48413b;
-  --bg-light: #f6f2ee;
-  --bg-accent: #e2d7cc;
-  --bg-dark: #161412;
+  --foreground: #0a0a0a;
+  --primary: #FFB800;
+  --primary-dark: #E5A000;
+  --text-dark: #0a0a0a;
+  --text-medium: #A0A0A0;
+  --bg-light: #F5F5F5;
+  --bg-accent: #D0D0D0;
+  --bg-dark: #0a0a0a;
+  --silver: #B0B0B0;
 }
 
 @theme inline {
@@ -22,17 +23,17 @@
   --color-bg-light: var(--bg-light);
   --color-bg-accent: var(--bg-accent);
   --color-bg-dark: var(--bg-dark);
-  --font-sans: "Work Sans", sans-serif;
-  --font-heading: "Fira Sans", sans-serif;
+  --font-sans: "Geist", sans-serif;
+  --font-heading: "TikTok Sans", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Work Sans", sans-serif;
+  font-family: "Geist", sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Fira Sans", sans-serif;
-  font-weight: 600;
+  font-family: "TikTok Sans", sans-serif;
+  font-weight: 700;
 }

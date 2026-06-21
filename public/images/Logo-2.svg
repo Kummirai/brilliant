@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="40" viewBox="0 0 220 40" fill="none">
   <g transform="translate(0, 4)">
-    <rect x="0" y="0" width="36" height="36" rx="4" fill="#EB6029"/>
+    <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFB800"/>
     <path d="M20 4L12 20H18L16 32L28 14H22L24 4H20Z" fill="white"/>
   </g>
-  <text x="46" y="18" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="3" fill="currentColor">BNT</text>
-  <text x="46" y="32" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="12" letter-spacing="4" fill="currentColor">ELECTRICAL</text>
-  <text x="116" y="32" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="400" font-size="9" letter-spacing="2.5" fill="#EB6029">SOLUTIONS</text>
+  <text x="46" y="18" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="3" fill="#FFFFFF">BNT</text>
+  <text x="46" y="32" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="12" letter-spacing="4" fill="#FFFFFF">ELECTRICAL</text>
+  <text x="116" y="32" font-family="'Fira Sans', 'Segoe UI', Arial, sans-serif" font-weight="400" font-size="9" letter-spacing="2.5" fill="#FFB800">SOLUTIONS</text>
 </svg>

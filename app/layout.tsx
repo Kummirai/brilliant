@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Fira_Sans, Work_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const firaSans = Fira_Sans({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const workSans = Work_Sans({
+const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${firaSans.variable} ${workSans.variable}`}>
+    <html lang="en" className={`${geist.variable}`}>
       <body className="font-sans">{children}</body>
     </html>
   );

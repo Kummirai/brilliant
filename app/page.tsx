@@ -4,47 +4,53 @@ import Link from "next/link";
 const services = [
   {
     title: "Emergency Repair",
-    description: "Fast 24/7 fixes to restore safety, power, and peace.",
-    price: "$15",
+    description: "Swift 24/7 electrical repair services for outages, sparks, or burning smells at any hour, any day.",
     image: "/images/Service-1.png",
+    features: ["Fault Fixes", "Quick Response", "Safety Checks"],
+    cta: "Get Quote",
   },
   {
-    title: "Residential",
-    description: "Safe, reliable home wiring and maintenance service.",
-    price: "$20",
+    title: "Residential Electrical",
+    description: "Expert home electrical work including rewiring, fan installation, and lighting upgrades — done safely and neatly.",
     image: "/images/Service-2.png",
+    features: ["Home Wiring", "Appliance Setup", "Lighting Fixes"],
+    cta: "Get Quote",
   },
   {
-    title: "Commercial",
-    description: "Power solutions to keep your business running strong.",
-    price: "$35",
+    title: "Commercial Electrical",
+    description: "Professional-grade electrical solutions for offices, shops, and warehouses with minimal downtime and full compliance.",
     image: "/images/Service-3.png",
+    features: ["Office Wiring", "Load Management", "Safety Testing"],
+    cta: "Get Quote",
   },
   {
-    title: "LED Installation",
-    description: "Bright, efficient lighting upgrades for any space.",
-    price: "$8",
+    title: "LED Lighting Installation",
+    description: "Energy-efficient LED lighting for interiors, landscapes, and workspaces with modern design and power savings.",
     image: "/images/Service-4.png",
+    features: ["LED Setup", "Mood Lighting", "Energy Saving"],
+    cta: "Get Quote",
   },
   {
-    title: "Panel Upgrade",
-    description: "Boost capacity and safety with modern panels.",
-    price: "$25",
+    title: "Electrical Panel Upgrade",
+    description: "Upgrade outdated fuse boxes to modern breaker panels that handle more power safely and meet compliance codes.",
     image: "/images/Service-5.png",
+    features: ["Panel Replacement", "Surge Protection", "Load Balance"],
+    cta: "Get Quote",
   },
   {
-    title: "EV Stations",
-    description: "Convenient EV charger installs for home or work.",
-    price: "$40",
+    title: "Solar Installation",
+    description: "Professional solar panel installation for residential and commercial properties, helping you reduce energy costs with clean, renewable power.",
     image: "/images/Service-6.png",
+    features: ["Panel Mounting", "Inverter Setup", "Grid Tie-in"],
+    cta: "Get Quote",
   },
 ];
 
 const projects = [
-  { category: "Residential", title: "Complete Home Rewiring" },
-  { category: "Emergency", title: "Emergency Panel Repair" },
-  { category: "Commercial", title: "Restaurant Kitchen Electrical" },
-  { category: "Residential", title: "EV Station Install" },
+  { category: "Residential", title: "Complete Home Rewiring", image: "/project%20images/male-electrician-working-electrical-panel-male-electrician-overalls.jpg" },
+  { category: "Emergency", title: "Emergency Panel Repair", image: "/project%20images/man-electrical-technician-working-switchboard-with-fuses.jpg" },
+  { category: "Commercial", title: "Restaurant Kitchen Electrical", image: "/project%20images/ikaze-apartement-w3LKLnT9_0U-unsplash.jpg" },
+  { category: "Residential", title: "EV Station Install", image: "/project%20images/steffen-lemmerzahl-fu3iLPBe964-unsplash.jpg" },
 ];
 
 export default function Home() {
@@ -67,34 +73,32 @@ export default function Home() {
 function Header() {
   return (
     <header className="absolute top-0 left-0 right-0 z-50 bg-transparent">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-4 md:px-10 md:py-5">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
         <Link href="/" className="flex items-center">
           <Image
             src="/images/Logo-2.svg"
             alt="BNT Electrical Solutions"
             width={181}
             height={25}
-            className="h-8 w-auto md:h-10"
+            className="h-8 w-auto md:h-9"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {["Home", "About", "Services", "Projects", "Careers", "Contact"].map(
-            (item) => (
-              <Link
-                key={item}
-                href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                className="text-sm font-medium text-white transition-colors hover:text-[#eb6029]"
-              >
-                {item}
-              </Link>
-            ),
-          )}
+        <nav className="hidden items-center gap-10 lg:flex">
+          {["About", "Services", "Projects", "Contact"].map((item) => (
+            <Link
+              key={item}
+              href={`/${item.toLowerCase()}`}
+              className="text-sm font-medium text-white/80 transition-colors hover:text-white"
+            >
+              {item}
+            </Link>
+          ))}
         </nav>
 
         <Link
           href="#"
-          className="rounded-none bg-[#eb6029] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#dc441a]"
+          className="border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black"
         >
           Get Free Quote
         </Link>
@@ -109,26 +113,27 @@ function Hero() {
       className="relative flex min-h-[600px] items-center bg-cover bg-center md:min-h-[700px]"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(22, 20, 18, 0.9), rgba(22, 20, 18, 0.9)), url('https://websitedemos.net/electrician-company-04/wp-content/uploads/sites/1546/2025/08/5437.jpg')",
+          "url(/images/5437.jpg)",
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-4 py-32 md:flex-row md:px-10 md:py-48">
+      <div className="absolute inset-0 bg-black/90" />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-6 py-32 md:flex-row md:px-10 md:py-48">
         <div className="flex flex-col gap-3 md:w-1/2">
-          <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+          <span className="text-xs font-medium uppercase tracking-[3px] text-[#FFB800]">
             24/7 Emergency Service Available
           </span>
-          <h1 className="font-heading text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
+          <h1 className="mt-2 text-[clamp(32px,4vw,50px)] font-normal leading-tight text-white">
             Professional Electrical Services.
           </h1>
-          <p className="mt-2 max-w-lg text-base leading-relaxed text-[#e2d7cc]">
+          <p className="mt-2 max-w-lg text-base leading-relaxed text-white/60">
             From emergency repairs to complete rewiring, our certified
             electricians deliver safe, reliable, and affordable electrical
             solutions for your home and business.
           </p>
-          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <Link
               href="#"
-              className="inline-flex items-center gap-2 bg-[#eb6029] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#dc441a]"
+              className="inline-flex items-center gap-2 bg-[#FFB800] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#E5A000]"
             >
               <svg
                 className="h-4 w-4"
@@ -140,8 +145,8 @@ function Hero() {
               Book a Service
             </Link>
             <Link
-              href="tel:+15551234567"
-              className="inline-flex items-center gap-2 border border-white px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#161412]"
+              href="https://wa.me/27762802545"
+              className="inline-flex items-center gap-2 border border-white/30 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black"
             >
               <svg
                 className="h-4 w-4"
@@ -150,19 +155,21 @@ function Hero() {
               >
                 <path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z" />
               </svg>
-              (555) 123-4567
+              +27 76 280 2545
             </Link>
           </div>
         </div>
-        <div className="hidden md:block md:w-1/2">
-          <Image
-            src="/images/Hero-Image.png"
-            alt="Electrician at work"
-            width={505}
-            height={695}
-            className="h-auto w-full max-w-[505px] object-contain"
-            priority
-          />
+        <div className="md:w-1/2">
+          <div className="relative mx-auto max-w-[505px]">
+            <Image
+              src="/images/Hero-Image.png"
+              alt="Electrician at work"
+              width={505}
+              height={695}
+              className="h-auto w-full object-contain"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -171,16 +178,16 @@ function Hero() {
 
 function Services() {
   return (
-    <section className="bg-[#f6f2ee] px-4 py-20 md:px-10 md:py-28">
+    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-14 max-w-lg">
-          <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+        <div className="mb-14 mx-auto max-w-xl text-center">
+          <span className="text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
             What We Offer
           </span>
-          <h2 className="mt-2 font-heading text-3xl leading-tight text-[#221e1b] md:text-4xl lg:text-5xl">
+          <h2 className="mt-2 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
             Comprehensive Electrical Services
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#48413b]">
+          <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
             From emergency repairs to complete installations, we provide
             reliable electrical solutions for residential and commercial
             properties.
@@ -189,7 +196,7 @@ function Services() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <div key={service.title} className="group flex flex-col">
+            <div key={service.title} className="group flex flex-col bg-white">
               <div className="overflow-hidden">
                 <Image
                   src={service.image}
@@ -199,29 +206,31 @@ function Services() {
                   className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-col gap-5 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center bg-[#eb6029]">
-                    <svg
-                      className="h-5 w-5 text-white"
-                      viewBox="0 0 320 512"
-                      fill="currentColor"
-                    >
-                      <path d="M296 160H180.6l42.6-129.8C227.2 15 215.7 0 200 0H56C44 0 33.8 8.9 32.2 20.8l-32 240C-1.7 275.2 9.5 288 24 288h118.7L96.6 482.5c-3.6 15.2 8 29.5 23.3 29.5 8.4 0 16.4-4.4 20.8-12l176-304c9.3-15.9-2.2-36-20.7-36z" />
-                    </svg>
-                  </span>
-                  <h5 className="font-heading text-lg font-semibold text-[#221e1b]">
-                    {service.title}
-                  </h5>
-                </div>
-                <p className="text-sm leading-relaxed text-[#48413b]">
+              <div className="flex flex-1 flex-col gap-4 p-6">
+                <h5 className="text-lg font-medium text-black">
+                  {service.title}
+                </h5>
+                <p className="text-sm leading-relaxed text-[#A0A0A0]">
                   {service.description}
                 </p>
+                <ul className="mt-auto space-y-2">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm text-[#A0A0A0]">
+                      <svg className="h-4 w-4 shrink-0 text-[#FFB800]" viewBox="0 0 512 512" fill="currentColor">
+                        <path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z" />
+                      </svg>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
                 <Link
-                  href="#"
-                  className="text-xs font-medium uppercase tracking-[1px] text-[#eb6029] underline underline-offset-2 transition-colors hover:text-[#dc441a]"
+                  href={`https://wa.me/27762802545?text=${encodeURIComponent(`Hi, I'm interested in your ${service.title} service. Can you provide a quote?`)}`}
+                  className="mt-2 inline-flex items-center justify-center gap-2 border border-[#B0B0B0] px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
                 >
-                  Starts From {service.price}
+                  <svg className="h-4 w-4" viewBox="0 0 448 512" fill="currentColor">
+                    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                  </svg>
+                  {service.cta}
                 </Link>
               </div>
             </div>
@@ -237,13 +246,13 @@ function About() {
     <section className="bg-white px-4 py-20 md:px-10 md:py-24">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-12 md:flex-row">
         <div className="md:w-1/2">
-          <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+          <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
             Who We Are
           </span>
-          <h2 className="mt-2 font-heading text-3xl leading-tight text-[#221e1b] md:text-4xl">
+          <h2 className="mt-2 font-heading text-3xl leading-tight text-black md:text-4xl">
             Your Trusted Local Electrical Experts
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#48413b]">
+          <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
             With over 15 years of experience serving the greater metro area,
             BNT Electrical Solutions has built a reputation for excellence,
             safety, and reliability. Our team of certified electricians is
@@ -260,13 +269,13 @@ function About() {
             ].map((item) => (
               <li key={item} className="flex items-center gap-3">
                 <svg
-                  className="h-5 w-5 shrink-0 text-[#eb6029]"
+                  className="h-5 w-5 shrink-0 text-[#FFB800]"
                   viewBox="0 0 512 512"
                   fill="currentColor"
                 >
                   <path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z" />
                 </svg>
-                <span className="text-sm text-[#48413b]">{item}</span>
+                <span className="text-sm text-[#A0A0A0]">{item}</span>
               </li>
             ))}
           </ul>
@@ -280,7 +289,7 @@ function About() {
               height={320}
               className="h-auto w-full object-cover"
             />
-            <div className="bg-[#eb6029] p-5 text-white">
+            <div className="bg-[#FFB800] p-5 text-white">
               <h6 className="font-heading text-2xl font-semibold">
                 15+ Years
               </h6>
@@ -351,12 +360,12 @@ function Features() {
   ];
 
   return (
-    <section className="bg-[#161412] px-4 py-20 md:px-10 md:py-24">
+    <section className="bg-black px-4 py-20 md:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <div key={feature.title} className="flex items-center gap-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#eb6029] p-3.5 text-white">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#FFB800] p-3.5 text-white">
                 {feature.icon}
               </span>
               <h6 className="font-heading text-base font-semibold text-white">
@@ -372,36 +381,38 @@ function Features() {
 
 function Projects() {
   return (
-    <section className="bg-white px-4 py-20 md:px-10 md:py-28">
+    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-14 max-w-lg">
-          <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+        <div className="mb-14 mx-auto max-w-xl text-center">
+          <span className="text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
             Our Work
           </span>
-          <h2 className="mt-2 font-heading text-3xl leading-tight text-[#221e1b] md:text-4xl lg:text-5xl">
+          <h2 className="mt-2 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
             Our Recent Projects
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#48413b]">
+          <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
             Take a look at some of our recent electrical projects. From
             emergency repairs to complete installations.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project) => (
-            <div
-              key={project.title}
-              className="group relative flex min-h-[320px] items-end bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%)",
-              }}
-            >
-              <div className="bg-[#f6f2ee] p-6 w-full">
-                <span className="font-heading text-xs font-medium uppercase tracking-[2px] text-[#eb6029]">
+            <div key={project.title} className="group relative overflow-hidden bg-white">
+              <div className="aspect-[16/9] overflow-hidden">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={600}
+                  height={338}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6">
+                <span className="text-xs font-medium uppercase tracking-[2px] text-[#FFB800]">
                   {project.category}
                 </span>
-                <h4 className="mt-1 font-heading text-lg font-semibold text-[#221e1b]">
+                <h4 className="mt-1 text-lg font-medium text-black">
                   {project.title}
                 </h4>
               </div>
@@ -415,17 +426,17 @@ function Projects() {
 
 function Emergency() {
   return (
-    <section className="bg-[#f6f2ee] px-4 py-20 md:px-10 md:py-28">
+    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col gap-12 lg:flex-row">
           <div className="lg:w-1/2">
-            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
               EMERGENCY SERVICE
             </span>
-            <h2 className="mt-2 font-heading text-3xl leading-tight text-[#221e1b] md:text-4xl">
+            <h2 className="mt-2 font-heading text-3xl leading-tight text-black md:text-4xl">
               Electrical Emergency? We&apos;re Here 24/7
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#48413b]">
+            <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
               Power outages, sparking outlets, electrical fires, or any other
               electrical emergency? Our licensed electricians are standing by to
               help you right now.
@@ -461,31 +472,31 @@ function Emergency() {
                 },
               ].map((item) => (
                 <div key={item.title} className="text-center">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center bg-[#eb6029] p-4 text-white">
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center bg-[#FFB800] p-4 text-white">
                     {item.icon}
                   </span>
-                  <h5 className="mt-4 font-heading text-base font-semibold text-[#221e1b]">
+                  <h5 className="mt-4 font-heading text-base font-semibold text-black">
                     {item.title}
                   </h5>
-                  <p className="mt-1 text-sm text-[#48413b]">{item.desc}</p>
+                  <p className="mt-1 text-sm text-[#A0A0A0]">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="bg-[#161412] p-8 text-center lg:w-1/2 lg:self-start">
-            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+          <div className="bg-black p-8 text-center lg:w-1/2 lg:self-start">
+            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
               Emergency Hotline. Call Now.
             </span>
             <h2 className="mt-2 font-heading text-3xl text-white md:text-4xl">
-              (555) 123-4567
+              +27 76 280 2545
             </h2>
-            <p className="mt-4 text-sm text-[#e2d7cc]">
+            <p className="mt-4 text-sm text-[#B0B0B0]">
               Don&apos;t wait - electrical emergencies can be dangerous. Call
               us immediately!
             </p>
             <Link
               href="#"
-              className="mt-6 inline-flex items-center gap-2 bg-[#eb6029] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#dc441a]"
+              className="mt-6 inline-flex items-center gap-2 bg-[#FFB800] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#E5A000]"
             >
               <svg
                 className="h-4 w-4"
@@ -509,20 +520,20 @@ function Testimonials() {
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-lg">
-            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+            <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
               Client Reviews
             </span>
-            <h2 className="mt-2 font-heading text-3xl leading-tight text-[#221e1b] md:text-4xl">
+            <h2 className="mt-2 font-heading text-3xl leading-tight text-black md:text-4xl">
               What Our Customers Say
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#48413b]">
+            <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
               Don&apos;t just take our word for it. Here&apos;s what our
               satisfied customers have to say about our electrical services.
             </p>
           </div>
           <Link
             href="#"
-            className="inline-flex items-center gap-2 border border-[#221e1b] px-5 py-2.5 text-sm font-medium text-[#221e1b] transition-colors hover:bg-[#221e1b] hover:text-white"
+            className="inline-flex items-center gap-2 border border-black px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
           >
             <svg className="h-4 w-4" viewBox="0 0 488 512" fill="currentColor">
               <path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
@@ -531,11 +542,11 @@ function Testimonials() {
           </Link>
         </div>
 
-        <div className="mt-12 bg-[#f6f2ee] p-8 md:p-12">
-          <h4 className="font-heading text-xl font-semibold text-[#221e1b] md:text-2xl">
+        <div className="mt-12 bg-[#F5F5F5] p-8 md:p-12">
+          <h4 className="font-heading text-xl font-semibold text-black md:text-2xl">
             &ldquo;Reliable Services&rdquo;
           </h4>
-          <p className="mt-3 text-base leading-relaxed text-[#48413b]">
+          <p className="mt-3 text-base leading-relaxed text-[#A0A0A0]">
             BNT Electrical handled our office lighting upgrade. They recommended
             energy-efficient LED solutions that have already reduced our
             electricity bills significantly.
@@ -549,10 +560,10 @@ function Testimonials() {
               className="h-12 w-12 rounded-full object-cover"
             />
             <div>
-              <h6 className="font-heading text-sm font-semibold text-[#221e1b]">
+              <h6 className="font-heading text-sm font-semibold text-black">
                 David Thompson
               </h6>
-              <span className="text-xs text-[#48413b]">Residential</span>
+              <span className="text-xs text-[#A0A0A0]">Residential</span>
             </div>
           </div>
         </div>
@@ -563,21 +574,21 @@ function Testimonials() {
 
 function CTA() {
   return (
-    <section className="bg-[#161412] px-4 py-20 text-center md:px-10 md:py-24">
+    <section className="bg-black px-4 py-20 text-center md:px-10 md:py-24">
       <div className="mx-auto max-w-[700px]">
-        <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#eb6029]">
+        <span className="font-heading text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
           Ready to get started?
         </span>
         <h2 className="mt-2 font-heading text-3xl leading-tight text-white md:text-4xl">
           Get Your Free Electrical Quote Today
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-[#e2d7cc]">
+        <p className="mt-4 text-base leading-relaxed text-[#B0B0B0]">
           Contact us for a free consultation and quote. We&apos;re here to help
           with all your electrical needs.
         </p>
         <Link
           href="#"
-          className="mt-8 inline-flex items-center gap-2 bg-[#eb6029] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#dc441a]"
+          className="mt-8 inline-flex items-center gap-2 bg-[#FFB800] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#E5A000]"
         >
           <svg className="h-4 w-4" viewBox="0 0 320 512" fill="currentColor">
             <path d="M296 160H180.6l42.6-129.8C227.2 15 215.7 0 200 0H56C44 0 33.8 8.9 32.2 20.8l-32 240C-1.7 275.2 9.5 288 24 288h118.7L96.6 482.5c-3.6 15.2 8 29.5 23.3 29.5 8.4 0 16.4-4.4 20.8-12l176-304c9.3-15.9-2.2-36-20.7-36z" />
@@ -591,7 +602,7 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="bg-[#161412] border-t border-[#48413b]/30">
+    <footer className="bg-black border-t border-[#A0A0A0]/30">
       <div className="mx-auto max-w-[1200px] px-4 py-16 md:px-10 md:py-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -602,7 +613,7 @@ function Footer() {
               height={25}
               className="h-8 w-auto"
             />
-            <p className="mt-4 pr-8 text-sm leading-relaxed text-[#e2d7cc]">
+            <p className="mt-4 pr-8 text-sm leading-relaxed text-[#B0B0B0]">
               Licensed, insured, and trusted since 2008.
             </p>
             <div className="mt-6 flex gap-3">
@@ -627,7 +638,7 @@ function Footer() {
                 <Link
                   key={social.label}
                   href="#"
-                  className="flex h-9 w-9 items-center justify-center bg-[#221e1b] text-white transition-colors hover:bg-[#eb6029]"
+                  className="flex h-9 w-9 items-center justify-center bg-black text-white transition-colors hover:bg-[#FFB800]"
                   aria-label={social.label}
                 >
                   <svg className="h-4 w-4" viewBox="0 0 512 512" fill="currentColor">
@@ -654,7 +665,7 @@ function Footer() {
                 <li key={item}>
                   <Link
                     href="#"
-                    className="text-sm text-[#e2d7cc] transition-colors hover:text-[#eb6029]"
+                    className="text-sm text-[#B0B0B0] transition-colors hover:text-[#FFB800]"
                   >
                     {item}
                   </Link>
@@ -681,7 +692,7 @@ function Footer() {
                 <li key={item}>
                   <Link
                     href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                    className="text-sm text-[#e2d7cc] transition-colors hover:text-[#eb6029]"
+                    className="text-sm text-[#B0B0B0] transition-colors hover:text-[#FFB800]"
                   >
                     {item}
                   </Link>
@@ -696,7 +707,7 @@ function Footer() {
             </h5>
             <div className="mt-4 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#eb6029]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
                   <svg
                     className="h-4 w-4 text-white"
                     viewBox="0 0 512 512"
@@ -709,11 +720,12 @@ function Footer() {
                   <h6 className="font-heading text-xs font-semibold text-white">
                     Call us
                   </h6>
-                  <p className="text-sm text-[#e2d7cc]">(555) 123-4567</p>
+                  <p className="text-sm text-[#B0B0B0]">+27 76 280 2545</p>
+                  <p className="text-sm text-[#B0B0B0]">+27 61 653 1898</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#eb6029]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
                   <svg
                     className="h-4 w-4 text-white"
                     viewBox="0 0 512 512"
@@ -726,11 +738,11 @@ function Footer() {
                   <h6 className="font-heading text-xs font-semibold text-white">
                     Send Email
                   </h6>
-                  <p className="text-sm text-[#e2d7cc]">info@bntelectrical.com</p>
+                  <p className="text-sm text-[#B0B0B0]">bntelectricalsolutions17@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#eb6029]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
                   <svg
                     className="h-4 w-4 text-white"
                     viewBox="0 0 512 512"
@@ -743,7 +755,7 @@ function Footer() {
                   <h6 className="font-heading text-xs font-semibold text-white">
                     Address
                   </h6>
-                  <p className="text-sm text-[#e2d7cc]">
+                  <p className="text-sm text-[#B0B0B0]">
                     45 Main Street, Suite 200
                     <br />
                     Dallas, TX 75201
@@ -755,17 +767,17 @@ function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-[#48413b]/30">
+      <div className="border-t border-[#A0A0A0]/30">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row md:px-10">
-          <p className="text-sm text-[#e2d7cc]">
+          <p className="text-sm text-[#B0B0B0]">
             &copy; {new Date().getFullYear()} BNT Electrical Solutions. All
             rights reserved.
           </p>
-          <div className="flex gap-4 text-sm text-[#e2d7cc]">
-            <Link href="#" className="transition-colors hover:text-[#eb6029]">
+          <div className="flex gap-4 text-sm text-[#B0B0B0]">
+            <Link href="#" className="transition-colors hover:text-[#FFB800]">
               Privacy Policy
             </Link>
-            <Link href="#" className="transition-colors hover:text-[#eb6029]">
+            <Link href="#" className="transition-colors hover:text-[#FFB800]">
               Terms of Service
             </Link>
           </div>
