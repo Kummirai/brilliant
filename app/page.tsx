@@ -205,10 +205,11 @@ function Services() {
     <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 mx-auto max-w-xl text-center">
-          <span className="text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
+          <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
             What We Offer
           </span>
-          <h2 className="mt-2 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
+          <div className="mx-auto mt-3 h-1 w-12 bg-[#FFB800]" />
+          <h2 className="mt-5 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
             Comprehensive Electrical Services
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
@@ -413,13 +414,22 @@ function Features() {
   return (
     <section className="bg-black px-4 py-20 md:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
+        <div className="mb-12 text-center">
+          <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
+            Why Choose Us
+          </span>
+          <div className="mx-auto mt-3 h-1 w-12 bg-[#FFB800]" />
+          <h2 className="mx-auto mt-5 max-w-xl text-3xl leading-tight text-white md:text-4xl">
+            Built on Trust, Powered by Excellence
+          </h2>
+        </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="group flex flex-col items-center gap-4 border border-white/10 p-8 text-center transition-colors hover:border-[#FFB800]/50"
+              className="group flex flex-col items-center gap-4 border border-white/10 p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FFB800]/50"
             >
-              <span className="flex h-16 w-16 items-center justify-center bg-[#FFB800] p-4 text-white transition-colors group-hover:bg-white group-hover:text-[#FFB800]">
+              <span className="flex h-16 w-16 items-center justify-center bg-[#FFB800] p-4 text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#FFB800]">
                 {feature.icon}
               </span>
               <h6 className="text-base font-medium text-white">
@@ -438,10 +448,11 @@ function Projects() {
     <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 mx-auto max-w-xl text-center">
-          <span className="text-sm font-medium uppercase tracking-[2px] text-[#FFB800]">
+          <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
             Our Work
           </span>
-          <h2 className="mt-2 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
+          <div className="mx-auto mt-3 h-1 w-12 bg-[#FFB800]" />
+          <h2 className="mt-5 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
             Our Recent Projects
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#A0A0A0]">
