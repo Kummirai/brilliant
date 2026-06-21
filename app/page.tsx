@@ -1,54 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const services = [
+const serviceCategories = [
   {
-    title: "Emergency Repair",
-    description:
-      "Swift 24/7 electrical repair services for outages, sparks, or burning smells at any hour, any day.",
-    image: "/images/Service-1.png",
-    features: ["Fault Fixes", "Quick Response", "Safety Checks"],
-    cta: "Get Quote",
-  },
-  {
-    title: "Residential Electrical",
-    description:
-      "Expert home electrical work including rewiring, fan installation, and lighting upgrades — done safely and neatly.",
-    image: "/images/Service-2.png",
-    features: ["Home Wiring", "Appliance Setup", "Lighting Fixes"],
-    cta: "Get Quote",
-  },
-  {
-    title: "Commercial Electrical",
-    description:
-      "Professional-grade electrical solutions for offices, shops, and warehouses with minimal downtime and full compliance.",
+    title: "Commercial & Industrial",
+    items: ["Industrial Maintenance", "Office Power Outfits", "Emergency Repairs"],
     image: "/images/Service-3.png",
-    features: ["Office Wiring", "Load Management", "Safety Testing"],
-    cta: "Get Quote",
+    icon: (
+      <path d="M448 0H64C28.7 0 0 28.7 0 64v416c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64zm0 464c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V80c0-8.8 7.2-16 16-16h352c8.8 0 16 7.2 16 16v384zM96 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v32zm192 0c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v32zM96 256c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v32zm192 0c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v32zm-80 160c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32z" />
+    ),
   },
   {
-    title: "LED Lighting Installation",
-    description:
-      "Energy-efficient LED lighting for interiors, landscapes, and workspaces with modern design and power savings.",
-    image: "/images/Service-4.png",
-    features: ["LED Setup", "Mood Lighting", "Energy Saving"],
-    cta: "Get Quote",
+    title: "Residential Services",
+    items: ["New Builds & Renovations", "Light Fitting Installation", "Safety Inspections", "DB Board Upgrades", "COC"],
+    image: "/images/Service-2.png",
+    icon: (
+      <path d="M280.37 148.26L96 300.11V464a16 16 0 0 0 16 16l112.06-.29a16 16 0 0 0 15.92-16V368a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v95.64a16 16 0 0 0 16 16.05L464 480a16 16 0 0 0 16-16V300L295.67 148.26a12.19 12.19 0 0 0-15.3 0zM571.6 251.47L488 182.56V44.05a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v72.61L318.47 43a48 48 0 0 0-61 0L4.34 251.47a12 12 0 0 0-1.6 16.9l25.5 31A12 12 0 0 0 45.15 301l235.22-193.74a12.19 12.19 0 0 1 15.3 0L530.85 301a12 12 0 0 0 16.9-1.6l25.5-31a12 12 0 0 0-1.65-16.93z" />
+    ),
   },
   {
-    title: "Electrical Panel Upgrade",
-    description:
-      "Upgrade outdated fuse boxes to modern breaker panels that handle more power safely and meet compliance codes.",
-    image: "/images/Service-5.png",
-    features: ["Panel Replacement", "Surge Protection", "Load Balance"],
-    cta: "Get Quote",
-  },
-  {
-    title: "Solar Installation",
-    description:
-      "Professional solar panel installation for residential and commercial properties, helping you reduce energy costs with clean, renewable power.",
+    title: "Renewable Energy",
+    items: ["Solar Panel Installation", "Inverter & Battery Systems"],
     image: "/images/Service-6.png",
-    features: ["Panel Mounting", "Inverter Setup", "Grid Tie-in"],
-    cta: "Get Quote",
+    icon: (
+      <path d="M256 8c-44.3 0-85.4 14.2-117.5 38.3L63.6 131.5c-3.6 3.6-3.6 9.4 0 13l45.3 45.3c3.6 3.6 9.4 3.6 13 0l22.8-22.8c3.6-3.6 3.6-9.4 0-13l-8.3-8.3 22.8-22.8 57.1-57.1c20.3-20.3 48.6-30.8 78.2-28.3 53.7 4.5 97.1 46.9 102.1 100.5 3.5 37.6-9.5 72-33.8 97.1L340.5 284l-45.3 45.3c-3.6 3.6-9.4 3.6-13 0l-22.6-22.6c-3.6-3.6-9.4-3.6-13 0L157 375.6c-3.6 3.6-3.6 9.4 0 13l22.8 22.8c3.6 3.6 9.4 3.6 13 0l22.8-22.8c3.6-3.6 3.6-9.4 0-13l-8.3-8.3 22.8-22.8 89.7-89.7c37.1-37.1 56.6-87.7 50.2-142.2-7.4-63.9-59.1-115.5-123-122.9C293.9 9.7 275.2 8 256 8zm-9.9 400.9l-67.9 67.9c-3.6 3.6-3.6 9.4 0 13l45.3 45.3c3.6 3.6 9.4 3.6 13 0l22.8-22.8c3.6-3.6 3.6-9.4 0-13l-8.3-8.3 22.8-22.8 22.8-22.8c3.6-3.6 3.6-9.4 0-13l-45.3-45.3c-3.5-3.6-9.3-3.6-12.9 0z" />
+    ),
   },
 ];
 
@@ -219,54 +195,53 @@ function Services() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <div key={service.title} className="group flex flex-col bg-white">
-              <div className="overflow-hidden">
+        <div className="grid gap-8 lg:grid-cols-3">
+          {serviceCategories.map((cat) => (
+            <div
+              key={cat.title}
+              className="group bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+            >
+              <div className="relative overflow-hidden">
+                <div className="absolute inset-x-0 top-0 z-10 h-1 bg-[#FFB800]" />
                 <Image
-                  src={service.image}
-                  alt={service.title}
+                  src={cat.image}
+                  alt={cat.title}
                   width={387}
-                  height={280}
+                  height={220}
                   className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/70 to-transparent p-5 pt-12">
+                  <div className="flex items-center gap-3">
+                    <svg className="h-5 w-5 text-[#FFB800]" viewBox="0 0 512 512" fill="currentColor">
+                      {cat.icon}
+                    </svg>
+                    <h3 className="text-lg font-medium text-white">
+                      {cat.title}
+                    </h3>
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-1 flex-col gap-4 p-6">
-                <h5 className="text-lg font-medium text-black">
-                  {service.title}
-                </h5>
-                <p className="text-sm leading-relaxed text-[#A0A0A0]">
-                  {service.description}
-                </p>
-                <ul className="mt-auto space-y-2">
-                  {service.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-2 text-sm text-[#A0A0A0]"
-                    >
-                      <svg
-                        className="h-4 w-4 shrink-0 text-[#FFB800]"
-                        viewBox="0 0 512 512"
-                        fill="currentColor"
-                      >
-                        <path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z" />
-                      </svg>
-                      {feature}
+              <div className="p-6">
+                <ul className="space-y-3">
+                  {cat.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-[#666]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFB800]/10">
+                        <svg className="h-2.5 w-2.5 text-[#FFB800]" viewBox="0 0 512 512" fill="currentColor">
+                          <path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z" />
+                        </svg>
+                      </span>
+                      {item}
                     </li>
                   ))}
                 </ul>
                 <Link
-                  href={`https://wa.me/27762802545?text=${encodeURIComponent(`Hi, I'm interested in your ${service.title} service. Can you provide a quote?`)}`}
-                  className="mt-2 inline-flex items-center justify-center gap-2 border border-[#B0B0B0] px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
+                  href={`https://wa.me/27762802545?text=${encodeURIComponent(`Hi, I'm interested in your ${cat.title} services. Can you provide a quote?`)}`}
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-[#B0B0B0] px-5 py-2.5 text-sm font-medium text-black transition-colors hover:border-[#FFB800] hover:bg-[#FFB800] hover:text-white"
                 >
-                  <svg
-                    className="h-4 w-4"
-                    viewBox="0 0 448 512"
-                    fill="currentColor"
-                  >
+                  <svg className="h-4 w-4" viewBox="0 0 448 512" fill="currentColor">
                     <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
                   </svg>
-                  {service.cta}
+                  Get Quote
                 </Link>
               </div>
             </div>
@@ -380,7 +355,7 @@ function Features() {
     {
       title: "Fully Licensed",
       icon: (
-        <svg viewBox="0 0 512 512" fill="currentColor">
+        <svg className="h-8 w-8" viewBox="0 0 512 512" fill="currentColor">
           <path d="M458.622 255.92l45.985-45.005c13.708-12.977 7.316-36.039-10.664-40.339l-62.65-15.99 17.661-62.015c4.991-17.838-11.829-34.663-29.661-29.671l-61.994 17.667-15.984-62.671C337.085.197 313.765-6.276 300.99 7.228L256 53.57 211.011 7.229c-12.63-13.351-36.047-7.234-40.325 10.668l-15.984 62.671-61.995-17.667C74.87 57.907 58.056 74.738 63.046 92.572l17.661 62.015-62.65 15.99C.069 174.878-6.31 197.944 7.392 210.915l45.985 45.005-45.985 45.004c-13.708 12.977-7.316 36.039 10.664 40.339l62.65 15.99-17.661 62.015c-4.991 17.838 11.829 34.663 29.661 29.671l61.994-17.667 15.984 62.671c4.439 18.575 27.696 24.018 40.325 10.668L256 458.61l44.989 46.001c12.5 13.488 35.987 7.486 40.325-10.668l15.984-62.671 61.994 17.667c17.836 4.994 34.651-11.837 29.661-29.671l-17.661-62.015 62.65-15.99c17.987-4.302 24.366-27.367 10.664-40.339l-45.984-45.004z" />
         </svg>
       ),
@@ -388,7 +363,7 @@ function Features() {
     {
       title: "Certified Expert",
       icon: (
-        <svg viewBox="0 0 448 512" fill="currentColor">
+        <svg className="h-8 w-8" viewBox="0 0 448 512" fill="currentColor">
           <path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm95.8 32.6L272 480l-32-136 32-56h-96l32 56-32 136-47.8-191.4C56.9 292 0 350.3 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-72.1-56.9-130.4-128.2-133.8z" />
         </svg>
       ),
@@ -396,7 +371,7 @@ function Features() {
     {
       title: "Transparent Pricing",
       icon: (
-        <svg viewBox="0 0 288 512" fill="currentColor">
+        <svg className="h-8 w-8" viewBox="0 0 288 512" fill="currentColor">
           <path d="M209.2 233.4l-108-31.6C88.7 198.2 80 186.5 80 173.5c0-16.3 13.2-29.5 29.5-29.5h66.3c12.2 0 24.2 3.7 34.2 10.5 6.1 4.1 14.3 3.1 19.5-2l34.8-34c7.1-6.9 6.1-18.4-1.8-24.5C238 74.8 207.4 64.1 176 64V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48h-2.5C45.8 64-5.4 118.7.5 183.6c4.2 46.1 39.4 83.6 83.8 96.6l102.5 30c12.5 3.7 21.2 15.3 21.2 28.3 0 16.3-13.2 29.5-29.5 29.5h-66.3C100 368 88 364.3 78 357.5c-6.1-4.1-14.3-3.1-19.5 2l-34.8 34c-7.1 6.9-6.1 18.4 1.8 24.5 24.5 19.2 55.1 29.9 86.5 30v48c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-48.2c46.6-.9 90.3-28.6 105.7-72.7 21.5-61.6-14.6-124.8-72.5-141.7z" />
         </svg>
       ),
@@ -404,7 +379,7 @@ function Features() {
     {
       title: "100% Satisfaction",
       icon: (
-        <svg viewBox="0 0 576 512" fill="currentColor">
+        <svg className="h-8 w-8" viewBox="0 0 576 512" fill="currentColor">
           <path d="M570.69,236.27,512,184.44V48a16,16,0,0,0-16-16H432a16,16,0,0,0-16,16V99.67L314.78,10.3C308.5,4.61,296.53,0,288,0s-20.46,4.61-26.74,10.3l-256,226A18.27,18.27,0,0,0,0,248.2a18.64,18.64,0,0,0,4.09,10.71L25.5,282.7a21.14,21.14,0,0,0,12,5.3,21.67,21.67,0,0,0,10.69-4.11l15.9-14V480a32,32,0,0,0,32,32H480a32,32,0,0,0,32-32V269.88l15.91,14A21.94,21.94,0,0,0,538.63,288a20.89,20.89,0,0,0,11.87-5.31l21.41-23.81A21.64,21.64,0,0,0,576,248.19,21,21,0,0,0,570.69,236.27ZM288,176a64,64,0,1,1-64,64A64,64,0,0,1,288,176ZM400,448H176a16,16,0,0,1-16-16,96,96,0,0,1,96-96h64a96,96,0,0,1,96,96A16,16,0,0,1,400,448Z" />
         </svg>
       ),
@@ -429,7 +404,7 @@ function Features() {
               key={feature.title}
               className="group flex flex-col items-center gap-4 border border-white/10 p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FFB800]/50"
             >
-              <span className="flex h-16 w-16 items-center justify-center bg-[#FFB800] p-4 text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#FFB800]">
+              <span className="flex h-16 w-16 items-center justify-center text-[#FFB800] transition-colors duration-300">
                 {feature.icon}
               </span>
               <h6 className="text-base font-medium text-white">
@@ -461,13 +436,14 @@ function Projects() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           {projects.map((project) => (
             <div
               key={project.title}
-              className="group relative overflow-hidden bg-white"
+              className="group bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="aspect-[16/9] overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -475,12 +451,12 @@ function Projects() {
                   height={338}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-medium uppercase tracking-[2px] text-[#FFB800]">
+                <span className="absolute left-4 top-4 z-20 inline-block bg-[#FFB800] px-3 py-1 text-[10px] font-medium uppercase tracking-[2px] text-white">
                   {project.category}
                 </span>
-                <h4 className="mt-1 text-lg font-medium text-black">
+              </div>
+              <div className="relative border-t-4 border-[#FFB800] p-6">
+                <h4 className="text-lg font-medium text-black">
                   {project.title}
                 </h4>
               </div>
@@ -537,8 +513,8 @@ function Emergency() {
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {emergencyFeatures.map((item) => (
                 <div key={item.title} className="border border-[#E0E0E0] bg-white p-5 text-center transition-colors hover:border-[#FFB800]">
-                  <span className="mx-auto flex h-12 w-12 items-center justify-center bg-[#FFB800] text-white">
-                    <svg className="h-5 w-5" viewBox="0 0 512 512" fill="currentColor">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center">
+                    <svg className="h-6 w-6 text-[#FFB800]" viewBox="0 0 512 512" fill="currentColor">
                       {item.icon}
                     </svg>
                   </span>
@@ -728,8 +704,8 @@ function Contact() {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
             {contactInfo.map((item) => (
               <div key={item.label} className="flex items-start gap-4 bg-white p-6 shadow-sm">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#FFB800]">
-                  <svg className="h-5 w-5 text-white" viewBox="0 0 512 512" fill="currentColor">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center">
+                  <svg className="h-6 w-6 text-[#FFB800]" viewBox="0 0 512 512" fill="currentColor">
                     {item.icon}
                   </svg>
                 </span>
@@ -991,9 +967,9 @@ function Footer() {
             </h5>
             <div className="mt-4 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center">
                   <svg
-                    className="h-4 w-4 text-white"
+                    className="h-5 w-5 text-[#FFB800]"
                     viewBox="0 0 512 512"
                     fill="currentColor"
                   >
@@ -1009,9 +985,9 @@ function Footer() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center">
                   <svg
-                    className="h-4 w-4 text-white"
+                    className="h-5 w-5 text-[#FFB800]"
                     viewBox="0 0 512 512"
                     fill="currentColor"
                   >
@@ -1028,9 +1004,9 @@ function Footer() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#FFB800]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center">
                   <svg
-                    className="h-4 w-4 text-white"
+                    className="h-5 w-5 text-[#FFB800]"
                     viewBox="0 0 512 512"
                     fill="currentColor"
                   >
