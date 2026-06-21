@@ -353,8 +353,8 @@ function About() {
             ))}
           </ul>
         </div>
-        <div className="flex gap-4 md:w-1/2">
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:w-1/2 md:flex-row">
+          <div className="flex flex-1 flex-col gap-4">
             <div className="overflow-hidden">
               <Image
                 src="/images/About-Img-1.png"
@@ -387,14 +387,14 @@ function About() {
               </div>
             </div>
           </div>
-          <div className="hidden md:block">
-            <div className="overflow-hidden">
+          <div className="flex-1">
+            <div className="overflow-hidden h-full">
               <Image
                 src="/images/About-Img-2.png"
                 alt="Electrician"
                 width={285}
                 height={597}
-                className="h-auto w-full object-cover transition-transform duration-500 hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>
           </div>
