@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -60,6 +63,7 @@ export default function Home() {
       <Hero />
       <Services />
       <About />
+      <Trust />
       <Features />
       <Projects />
       <Emergency />
@@ -72,38 +76,84 @@ export default function Home() {
 }
 
 function Header() {
+  const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    { label: "Services", href: "#services" },
+    { label: "About", href: "#about" },
+    { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+  ];
+
   return (
     <header className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
-        <Link href="/" className="flex items-center">
-          <Image
-            src="/images/Logo-2.svg"
-            alt="BNT Electrical Solutions"
-            width={181}
-            height={25}
-            className="h-8 w-auto md:h-9"
-          />
+        <Link href="/" className="flex items-center gap-3">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFB800" />
+            <path d="M20 4L12 20H18L16 32L28 14H22L24 4H20Z" fill="white" />
+          </svg>
+          <h1 className="font-heading text-sm font-semibold leading-tight tracking-[2px] text-white">
+            ELECTRICAL
+            <br />
+            SOLUTIONS
+          </h1>
         </Link>
 
         <nav className="hidden items-center gap-10 lg:flex">
-          {["About", "Services", "Projects", "Contact"].map((item) => (
+          {navLinks.map((item) => (
             <Link
-              key={item}
-              href={`/${item.toLowerCase()}`}
+              key={item.label}
+              href={item.href}
               className="text-sm font-medium text-white/80 transition-colors hover:text-white"
             >
-              {item}
+              {item.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href="#"
-          className="border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black"
-        >
-          Get Free Quote
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="#contact"
+            className="hidden border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black lg:inline-flex"
+          >
+            Get Free Quote
+          </Link>
+          <button
+            onClick={() => setOpen(!open)}
+            className="flex flex-col gap-1 lg:hidden"
+            aria-label="Toggle menu"
+          >
+            <span className={`block h-0.5 w-5 bg-white transition-transform ${open ? "translate-y-1.5 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-white transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-white transition-transform ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <div className="border-t border-white/10 bg-black/95 backdrop-blur-md lg:hidden">
+          <div className="flex flex-col gap-2 px-6 py-6">
+            {navLinks.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="py-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+            >
+              Get Free Quote
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
@@ -111,26 +161,29 @@ function Header() {
 function Hero() {
   return (
     <section
-      className="relative flex min-h-[600px] items-center bg-cover bg-center md:min-h-[700px]"
+      className="relative flex min-h-[500px] items-center bg-cover bg-center md:min-h-[700px]"
       style={{
         backgroundImage: "url(/images/5437.jpg)",
       }}
     >
       <div className="absolute inset-0 bg-black/90" />
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-6 py-32 md:flex-row md:px-10 md:py-48">
-        <div className="flex flex-col gap-3 md:w-1/2">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-6 py-36 md:flex-row md:gap-14 md:px-10 md:py-48">
+        <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left md:w-1/2">
           <span className="text-xs font-medium uppercase tracking-[3px] text-[#FFB800]">
             24/7 Emergency Service Available
           </span>
-          <h1 className="mt-2 text-[clamp(32px,4vw,50px)] font-normal leading-tight text-white">
-            Professional Electrical Services.
+          <div className="h-px w-12 bg-[#FFB800] md:mx-0" />
+          <h1 className="text-[clamp(40px,5vw,64px)] font-normal leading-none tracking-[-0.02em] text-white">
+            <span className="font-light">Professional</span>{" "}
+            <span className="font-bold text-[#FFB800]">Electrical</span>{" "}
+            <span className="font-normal">Services.</span>
           </h1>
-          <p className="mt-2 max-w-lg text-base leading-relaxed text-white/60">
+          <p className="max-w-lg text-base leading-relaxed text-white/60 md:mx-0">
             From emergency repairs to complete rewiring, our certified
             electricians deliver safe, reliable, and affordable electrical
             solutions for your home and business.
           </p>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+          <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:items-start">
             <Link
               href="#"
               className="inline-flex items-center gap-2 bg-[#FFB800] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#E5A000]"
@@ -160,7 +213,7 @@ function Hero() {
           </div>
         </div>
         <div className="md:w-1/2">
-          <div className="relative mx-auto max-w-[505px]">
+          <div className="relative mx-auto max-w-[380px] md:max-w-[505px]">
             <Image
               src="/images/Hero-Image.png"
               alt="Electrician at work"
@@ -169,6 +222,7 @@ function Hero() {
               className="h-auto w-full object-contain"
               priority
             />
+            <div className="absolute bottom-[-2px] left-4 right-4 h-0.5 bg-[#FFB800]" />
           </div>
         </div>
       </div>
@@ -178,7 +232,7 @@ function Hero() {
 
 function Services() {
   return (
-    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
+    <section id="services" className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 mx-auto max-w-xl text-center">
           <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
@@ -199,7 +253,7 @@ function Services() {
           {serviceCategories.map((cat) => (
             <div
               key={cat.title}
-              className="group bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="group flex flex-col bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <div className="relative overflow-hidden">
                 <div className="absolute inset-x-0 top-0 z-10 h-1 bg-[#FFB800]" />
@@ -221,8 +275,8 @@ function Services() {
                   </div>
                 </div>
               </div>
-              <div className="p-6">
-                <ul className="space-y-3">
+              <div className="flex flex-1 flex-col p-6">
+                <ul className="flex-1 space-y-3">
                   {cat.items.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm text-[#666]">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFB800]/10">
@@ -254,7 +308,7 @@ function Services() {
 
 function About() {
   return (
-    <section className="bg-white px-4 py-20 md:px-10 md:py-28">
+    <section id="about" className="bg-white px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-12 md:flex-row md:items-center">
         <div className="md:w-1/2">
           <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
@@ -350,6 +404,78 @@ function About() {
   );
 }
 
+function Trust() {
+  return (
+    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
+      <div className="mx-auto flex max-w-[1200px] flex-col-reverse gap-12 md:flex-row md:items-center">
+        <div className="md:w-1/2">
+          <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
+            Customers Trust Us
+          </span>
+          <div className="mt-3 h-1 w-12 bg-[#FFB800]" />
+          <h2 className="mt-5 text-3xl leading-tight text-black md:text-4xl lg:text-5xl">
+            Trusted by Hundreds of Clients
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-[#A0A0A0]">
+            We&rsquo;re proud of the relationships we&rsquo;ve built over the
+            years — not just through the services we provide, but through the
+            way we work. Our clients count on us not just for our technical
+            skill, but for how we show up: honest, responsive, and committed to
+            getting the job done right.
+          </p>
+          <div className="mt-8 grid grid-cols-3 gap-6 border-t border-[#E0E0E0] pt-8">
+            <div>
+              <span className="text-2xl font-bold text-[#FFB800]">500+</span>
+              <p className="mt-1 text-xs text-[#A0A0A0]">Projects Completed</p>
+            </div>
+            <div>
+              <span className="text-2xl font-bold text-[#FFB800]">98%</span>
+              <p className="mt-1 text-xs text-[#A0A0A0]">Satisfaction Rate</p>
+            </div>
+            <div>
+              <span className="text-2xl font-bold text-[#FFB800]">15+</span>
+              <p className="mt-1 text-xs text-[#A0A0A0]">Years Experience</p>
+            </div>
+          </div>
+        </div>
+        <div className="md:w-1/2">
+          <div className="relative">
+            <div className="absolute -bottom-2 -left-2 right-2 top-2 border border-[#FFB800]/30" />
+            <div className="relative overflow-hidden">
+              <Image
+                src="/Why-Trust-Img.png"
+                alt="Trusted electrician serving clients"
+                width={600}
+                height={500}
+                className="h-auto w-full object-cover"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
+                <div className="flex items-center gap-4">
+                  <div className="flex -space-x-2">
+                    {["Pic-1.png", "Pic-3.png", "Pic2.png"].map((pic) => (
+                      <Image
+                        key={pic}
+                        src={`/images/${pic}`}
+                        alt="Client"
+                        width={32}
+                        height={32}
+                        className="h-8 w-8 rounded-full border-2 border-white object-cover"
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-medium text-white">
+                    Join 500+ happy clients
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Features() {
   const features = [
     {
@@ -387,7 +513,7 @@ function Features() {
   ];
 
   return (
-    <section className="bg-black px-4 py-20 md:px-10 md:py-24">
+    <section id="features" className="bg-black px-4 py-20 md:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-12 text-center">
           <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
@@ -420,7 +546,7 @@ function Features() {
 
 function Projects() {
   return (
-    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
+    <section id="projects" className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 mx-auto max-w-xl text-center">
           <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
@@ -494,7 +620,7 @@ function Emergency() {
   ];
 
   return (
-    <section className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
+    <section id="emergency" className="bg-[#F5F5F5] px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col gap-12 lg:flex-row">
           <div className="lg:w-1/2">
@@ -561,7 +687,7 @@ function Emergency() {
 
 function Testimonials() {
   return (
-    <section className="bg-white px-4 py-20 md:px-10 md:py-28">
+    <section id="testimonials" className="bg-white px-4 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-lg">
@@ -679,7 +805,7 @@ function Contact() {
   ];
 
   return (
-    <section className="bg-white">
+    <section id="contact" className="bg-white">
       <div className="bg-[#0A0A0A] px-4 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-[1200px]">
           <div className="mx-auto max-w-2xl text-center">
@@ -828,7 +954,7 @@ function Contact() {
 
 function CTA() {
   return (
-    <section className="relative bg-[#0A0A0A] px-4 py-20 text-center md:px-10 md:py-24">
+    <section id="cta" className="relative bg-[#0A0A0A] px-4 py-20 text-center md:px-10 md:py-24">
       <div className="absolute left-0 right-0 top-0 h-1 bg-[#FFB800]" />
       <div className="relative mx-auto max-w-[700px]">
         <span className="text-sm font-medium uppercase tracking-[3px] text-[#FFB800]">
@@ -862,13 +988,17 @@ function Footer() {
       <div className="mx-auto max-w-[1200px] px-4 py-16 md:px-10 md:py-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Image
-              src="/images/Logo-2.svg"
-              alt="BNT Electrical Solutions"
-              width={181}
-              height={25}
-              className="h-8 w-auto"
-            />
+            <Link href="/" className="flex items-center gap-3">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFB800" />
+                <path d="M20 4L12 20H18L16 32L28 14H22L24 4H20Z" fill="white" />
+              </svg>
+              <h2 className="font-heading text-sm font-semibold leading-tight tracking-[2px] text-white">
+                ELECTRICAL
+                <br />
+                SOLUTIONS
+              </h2>
+            </Link>
             <p className="mt-4 pr-8 text-sm leading-relaxed text-[#B0B0B0]">
               Licensed, insured, and trusted since 2008.
             </p>
